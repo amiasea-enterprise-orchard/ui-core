@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -7,7 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+    <PackageReference Include="StrawberryShake.Blazor" Version="16.7.7" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <ProjectReference Include="..\..\..\..\client\core\src\Amiasea.Tannin.Client.Core\Amiasea.Tannin.Client.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\contract\common\Amiasea.Tannin.Contract.Common\Amiasea.Tannin.Contract.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <PackageReference Include="Amiasea.Tannin.Client.Core" Version="1.0.0" />
+    <PackageReference Include="Amiasea.Tannin.Contract.Common" Version="1.0.6" />
   </ItemGroup>
 
 </Project>
