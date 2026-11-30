@@ -17,12 +17,12 @@
 
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
     <ProjectReference Include="..\..\..\..\client\core\src\Amiasea.Tannin.Client.Core\Amiasea.Tannin.Client.Core.csproj" />
-    <ProjectReference Include="..\..\..\..\contract\common\Amiasea.Tannin.Contract.Common\Amiasea.Tannin.Contract.Common.csproj" />
+    <ProjectReference Include="..\..\..\..\contract\common-ui\Amiasea.Tannin.Contract.Common.Ui\Amiasea.Tannin.Contract.Common.Ui.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
     <PackageReference Include="Amiasea.Tannin.Client.Core" Version="1.0.0" />
-    <PackageReference Include="Amiasea.Tannin.Contract.Common" Version="1.0.6" />
+    <PackageReference Include="Amiasea.Tannin.Contract.Common.Ui" Version="1.0.0" />
   </ItemGroup>
 
 </Project>
